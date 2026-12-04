@@ -1,8 +1,8 @@
 class Parlance < Formula
   desc "Rewrite prompts and explain coding agents' output"
   homepage "https://github.com/zjlgdx/parlance"
-  url "https://github.com/zjlgdx/parlance/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "49b27e36ee3f64dc8c9a51436b9486760878b368cebcab0b5380dae3516651f1"
+  url "https://github.com/zjlgdx/parlance/archive/refs/tags/v0.5.1.tar.gz"
+  sha256 "e22c4376e89f8dac466906a474cee2e11bda684fe5bdd2bdaf6e7744165609e0"
   license "GPL-3.0-or-later"
 
   depends_on macos: :sequoia
