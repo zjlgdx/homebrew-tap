@@ -1,23 +1,16 @@
 class Parlance < Formula
   desc "Rewrite prompts and explain coding agents' output"
   homepage "https://github.com/zjlgdx/parlance"
-  url "https://github.com/zjlgdx/parlance/archive/refs/tags/v0.6.0.tar.gz"
-  sha256 "f2c13409da469d9c2f23059e918b7c6e30ed87ea468db8ac0a5df4058d1cb456"
+  url "https://github.com/zjlgdx/parlance/releases/download/v0.7.0/pl-0.7.0-macos-universal.tar.gz"
+  sha256 "5d251607ddf8dd6e3ac1f0230dc9c328a074274017365f9354558ada28161c22"
   license "GPL-3.0-or-later"
 
-  depends_on macos: :sequoia
+  depends_on macos: :sonoma
 
   deny_network_access!
 
-  def fetch
-    # Homebrew runs fetch with network access before the offline install phase.
-    # Resolve Package.resolved into this buildpath; SwiftPM's sandbox cannot nest here.
-    system "swift", "package", "resolve", "--disable-sandbox"
-  end
-
   def install
-    system "swift", "build", "--product", "pl", "--disable-sandbox", "--force-resolved-versions", *std_swift_args
-    bin.install ".build/release/pl"
+    bin.install "pl"
     generate_completions_from_executable(bin/"pl", "--generate-completion-script")
   end
 
